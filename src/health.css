@@ -1,0 +1,46 @@
+.health {
+  --bar:#4ef6ad;
+  position:absolute;left:50%;bottom:clamp(7px,1.15cqh,14px);transform:translateX(-50%);
+  display:flex;align-items:center;gap:8px;width:clamp(202px,26cqw,294px);
+  padding:6px 10px;min-height:28px;color:#f0f8ff;
+  background:rgba(4,18,40,.84);border:1px solid #86c6e166;border-radius:9px;
+  pointer-events:none;white-space:nowrap;
+}
+.health.low{--bar:#ffbd46}.health.critical{--bar:#ff6558;border-color:#ff735a}
+.hud .health strong,.health b{font:400 13px/1 var(--title);letter-spacing:.025em}
+.hud .health strong{color:var(--bar);animation:none}
+.hud .health em{color:#b3d2ed;font-size:11px;font-style:normal}
+.hpTrack{flex:1;min-width:0;position:relative;background:#284361;height:10px;transform:skewX(-12deg)}
+.hpTrack i,.hpTrack:after{position:absolute;inset:0;display:block}
+.hpTrack i{transform-origin:left center;background:var(--bar);transition:transform .16s ease-out}
+.hpTrack:after{content:'';background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#06152b 0 10%)}
+.health span{position:absolute;left:calc(100% + 6px);color:white;background:#ae2439;padding:4px 6px;border-radius:3px;font:400 13px var(--title);animation:damageFloat .85s ease-out both}
+@keyframes damageFloat{from{transform:translateY(4px)}70%{opacity:1}to{opacity:0;transform:translateY(-5px)}}
+.rivalLayer{pointer-events:none;position:absolute;inset:0;overflow:hidden;contain:strict}
+.rivalMeter{position:absolute;left:0;top:0;height:7px;border-radius:2px;padding:1px;background:#03132c;box-shadow:0 0 0 1px #e9fbffb5;pointer-events:none}
+.rivalMeter i{display:block;height:100%;background:var(--fill);transform:scaleX(var(--remaining));transform-origin:left;transition:transform .12s linear}
+.touchToggle{color:var(--ice);letter-spacing:.06em;font-size:14px;border:1px solid var(--line);border-radius:4px;background:#112747;flex-shrink:0}
+.hud .board{width:188px}.hud .board .row{gap:10px}
+/* Make a dedicated lower rail; keep the player's fingers above it. */
+.hud.touch{--base:calc(35px + clamp(7px,1.15cqh,14px))}
+.hud.touch .driveStats{bottom:calc(var(--base) + var(--tire) + 12px)}
+@media(min-aspect-ratio:5/4){.hud.touch .driveStats{bottom:var(--base);left:50%;transform:translateX(-50%)}}
+@media(min-width:970px){.hud:not(.touch) .health{bottom:clamp(17px,3.5cqh,42px);min-height:34px}}
+@media(max-width:969px){.hud:not(.touch) .driveStats,.hud:not(.touch) .powerDock{bottom:47px}}
+@media(max-width:565px){.hud:not(.touch) .driveStats{bottom:133px}.hud:not(.touch) .powerDock{bottom:48px}}
+@media(max-width:900px) and (min-height:521px){
+ .hud .weather{top:75px}.hud .feed{top:105px}.hud .radar{top:79px;left:9px;width:min(19.5cqw,104px)}
+ .hud .notice{top:max(150px,27%)}.hud .board{top:75px}.hud .count{top:max(156px,29%)}
+}
+@media(max-width:420px){.hud .weather{font-size:10px;letter-spacing:.01em;padding:5px}.hud .feed{font-size:11px;max-width:50cqw}}
+@media(max-width:365px){.hud .radar{top:104px;width:59px}.hud .notice{top:161px}}
+@media(max-height:540px){
+ .hud.touch{--base:35px}.hud .radar{top:9px;left:8px;width:clamp(55px,16cqh,81px)}
+ .health{bottom:5px;min-height:24px;padding:5px 8px;gap:6px;width:187px}
+ .hud .health strong,.health b{font-size:12px}.hpTrack{height:8px}.hud .health em{font-size:10px}
+ .hud .notice{top:max(97px,32%)}.hud .weather{top:60px}.hud .feed{top:88px}.health span{font-size:11px}
+ .hud.touch .driveStats{left:46%}.hud.touch .turnZone.right i{right:calc(var(--edge) + var(--pedal) * 2 + 19px)}
+}
+@media(max-height:540px) and (max-aspect-ratio:5/4){.hud.touch .driveStats{left:var(--edge)}.hud .radar{width:48px;top:72px}.hud .turnZone i{top:38%}}
+@media(max-height:380px) and (max-width:610px){.hud.touch .driveStats{left:44%}.hud .radar{width:50px}.hud.touch .turnZone.right i{top:25%;right:12px}.hud.touch .turnZone.left i{top:25%;left:12px}}
+@media(prefers-reduced-motion:reduce){.hpTrack i,.rivalMeter i{transition:none}.health span{animation:none}}

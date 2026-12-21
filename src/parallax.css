@@ -1,0 +1,21 @@
+.home .land{inset:-2.3% -3%;animation:rangePan 9s ease-in-out infinite alternate}
+.home .keyart .coupe{animation:carPan 9s ease-in-out infinite alternate}
+.home .flakes{animation:snowPan 9s ease-in-out infinite alternate}
+.home .logo h1{letter-spacing:.32em;text-indent:.32em}
+.home .homeButtons{width:min(86cqw,352px);gap:clamp(8px,1.6cqh,16px)}
+.home .cta.play{font-size:clamp(22px,min(8cqw,4.6cqh),35px);gap:10px;padding-left:5px;letter-spacing:.05em}
+.homeLinks{width:96%;display:grid;grid-template-columns: .87fr 1.13fr;gap:10px}
+.homeLinks button{border:1px solid #7dcdfc80;border-radius:4px;background:#061b36eb;gap:7px;font-size:clamp(12px,3.5cqw,15px);letter-spacing:.06em;white-space:nowrap}
+.homeLinks svg{color:var(--ice)}
+@media(max-height:520px){.home .homeButtons{width:min(86cqw,290px);gap:5px}.home .cta.play{font-size:22px}.homeLinks button{font-size:12px}}
+@media(max-height:350px) and (min-width:500px){.home .homeButtons{display:grid;grid-template-columns:1fr 1.25fr;width:min(96cqw,600px);bottom:6%}.home .cta.play{font-size:18px}.home .cta.play:before,.home .cta.play:after{width:12px}}
+.launchName{color:#e2f7ff;text-shadow:0 .055em #067fae,0 .083em #061f46;font:400 min(13.9cqw,14cqh)/1 var(--title);transform:skew(-12deg);margin-bottom:.08em}
+.launchText{position:absolute;bottom:13%;text-transform:uppercase;letter-spacing:.22em;font-size:14px;text-align:center;text-shadow:0 1px 5px #000}
+.launchText i{display:block;width:156px;height:3px;overflow:hidden;margin-top:12px;background:#0c4268;transform:skew(-18deg)}
+.launchText i:after{content:'';display:block;width:48%;height:100%;background:var(--ice);animation:loadSweep 1s ease-in-out infinite alternate}
+@keyframes loadSweep{to{transform:translateX(110%)}}
+@keyframes rangePan{from{transform:translate3d(-1.85%,.6%,0)}to{transform:translate3d(1.85%,-.6%,0)}}
+@keyframes carPan{from{transform:translate3d(2.8%,-1.4%,0) scale(.985)}to{transform:translate3d(-2.8%,1.4%,0) scale(1.025)}}
+@keyframes snowPan{from{transform:translateX(4%)}to{transform:translateX(-4%)}}
+@media(max-aspect-ratio:3/4){.home .keyart{width:102cqw}}
+@media(prefers-reduced-motion:reduce){.home .land,.home .keyart .coupe,.home .flakes,.home .flakes i,.launchText i:after{animation:none}}

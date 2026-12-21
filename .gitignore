@@ -1,0 +1,20 @@
+node_modules/
+dist/
+dist-ssr/
+*.log
+.env*
+.DS_Store
+.vscode/
+.idea/
+coverage/
+rundot/docs/
+.rundot-docs/
+
+# StowKit
+*.stowcache
+!public/cdn-assets/CLAUDE.md
+.rundot/3d-engine-docs
+
+# Archived / unused assets
+_archive/
+*.zip
